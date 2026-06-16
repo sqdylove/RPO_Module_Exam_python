@@ -1,6 +1,9 @@
 import logging
 import os
-LOG_DIR = "/var/log/nexus_monitor_production/" 
+import tempfile
+
+# Использование кроссплатформенного пути для логов
+LOG_DIR = os.path.join(tempfile.gettempdir(), "nexus_monitor_logs")
 os.makedirs(LOG_DIR, exist_ok=True)
 
 logging.basicConfig(
